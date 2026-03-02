@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* -------- Base -------- */
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f3f4f6; /* gray-100 */
+}
+
+/* Utility: only print area */
+.print-page {
+  background: white;
+  color: #000;
+}
+
+/* This wrapper will be printed */
+.print-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: #fff;
+  color: #000;
+}
+
+/* Avoid table row splitting across pages */
+.print-sheet table {
+  page-break-inside: auto;
+}
+
+.print-sheet tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.print-sheet thead {
+  display: table-header-group;
+}
+.print-sheet tfoot {
+  display: table-footer-group;
+}
+
+/* Multi-page: force a new page */
+.page-break {
+  break-before: page;
+  page-break-before: always;
+}
+
+/* -------- PRINT -------- */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0; /* IMPORTANT: no scaling */
+  }
+
+  html, body {
+    background: #fff !important;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    padding: 10mm !important; /* safe internal margin */
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
